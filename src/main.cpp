@@ -1,6 +1,7 @@
 #include <iostream>
 #include <vector>
 #include <string>
+#include <limits>
 using namespace std;
 
 struct Habit{
@@ -44,7 +45,7 @@ void viewHabits(const vector<Habit>& habits){
 }
 
 void Welcome(){
-    cout<<"CONSTELLA"<<endl;
+    cout<<"============CONSTELLA============"<<endl;
     cout<<"Welcome to Constella- The Habit Tracker where you can easily track your daily habits, create schedules, stay consistent and much more."<<endl;
 }
 
@@ -52,7 +53,32 @@ int main(){
     Welcome();
     vector<Habit> habits;
     int nextID=1;
-    addHabit(habits, nextID);
-    addHabit(habits, nextID);
-    viewHabits(habits);
+    int choice;
+
+    do{
+        cout<<"Choice 1: Add a new habit"<<endl<<"Choice 2: View habits"<<endl<<"Choice 3: Exit"<<endl;
+        cout<<"Enter your choice"<<endl;
+        cin>>choice;
+
+        switch(choice){
+            case 1:{
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                addHabit(habits, nextID);
+                break;
+            }
+            case 2:{
+                viewHabits(habits);
+                break;
+            }
+            case 3:{
+                cout<<"Exiting"<<endl;
+                break;
+            }
+            default:{
+                cout<<"Invalid Choice"<<endl;
+            }
+        }
+    }
+
+    while(choice!=3);
 }
