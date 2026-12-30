@@ -14,10 +14,11 @@ struct Habit{
 
 void addHabit(vector<Habit>& habits, int& nextID){
     Habit h1;
-    cout<<"Enter the habit's name"<<endl;
+    cout<<"Enter the habit's name: ";
     getline(cin, h1.name);
-    cout<<"Enter its description"<<endl;
+    cout<<"Enter its description: ";
     getline(cin, h1.description);
+    cout<<"Habit saved successfully"<<endl;
     h1.ID = nextID;
     nextID++;
     h1.isActive=true;
@@ -44,8 +45,35 @@ void viewHabits(const vector<Habit>& habits){
     }
 }
 
+void editHabit(vector<Habit>& habits){
+    cout<<"Enter the ID of the habit you want to edit: ";
+    int editID;
+    cin>>editID;
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    bool check=false;
+    for(Habit& h: habits){
+        if(h.ID == editID && h.isActive==true){
+            cout<<"Enter the new habit name: ";
+            getline(cin, h.name);
+            cout<<"Enter the new description: ";
+            getline(cin, h.description);
+            check=true;
+            cout<<"Habit updated successfully!"<<endl;
+            break;
+        }
+        if(h.ID == editID && h.isActive==false){
+            cout<<"Habit is archived and hence not editable "<<endl;
+            check=true;
+            break;
+        }
+    }
+    if(check==false){
+        cout<<"ID does not exist"<<endl;
+    }
+}
+
 void Welcome(){
-    cout<<"============CONSTELLA============"<<endl;
+    cout<<"=================CONSTELLA================"<<endl;
     cout<<"Welcome to Constella- The Habit Tracker where you can easily track your daily habits, create schedules, stay consistent and much more."<<endl;
 }
 
@@ -56,8 +84,8 @@ int main(){
     int choice;
 
     do{
-        cout<<"Choice 1: Add a new habit"<<endl<<"Choice 2: View habits"<<endl<<"Choice 3: Exit"<<endl;
-        cout<<"Enter your choice"<<endl;
+        cout<<"Choice 1: Add a new habit"<<endl<<"Choice 2: View habits"<<endl<<"Choice 3: Edit habit"<<endl<<"Choice 4: Exit"<<endl;
+        cout<<"Enter your choice: ";
         cin>>choice;
 
         switch(choice){
@@ -71,6 +99,10 @@ int main(){
                 break;
             }
             case 3:{
+                editHabit(habits);
+                break;
+            }
+            case 4:{
                 cout<<"Exiting"<<endl;
                 break;
             }
@@ -80,5 +112,5 @@ int main(){
         }
     }
 
-    while(choice!=3);
+    while(choice!=4);
 }
