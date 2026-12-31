@@ -10,6 +10,7 @@ struct Habit{
     int ID;
     bool isActive;
     string creationDate;
+    vector<int> scheduledDays;
 };
 
 void addHabit(vector<Habit>& habits, int& nextID){
@@ -18,11 +19,44 @@ void addHabit(vector<Habit>& habits, int& nextID){
     getline(cin, h1.name);
     cout<<"Enter its description: ";
     getline(cin, h1.description);
-    cout<<"Habit saved successfully"<<endl;
+    cout<<"Choose the schedule: "<<endl<<"Choice 1: Daily"<<endl<<"Choice 2: Custom Weekdays"<<endl;
+    int choice;
+    cin>>choice;
+    if(choice==1){
+        h1.scheduledDays={0,1,2,3,4,5,6};
+    }
+    else if(choice==2){
+        cout<<"Enter no. of days: ";
+        int noOfDays;
+        cin>>noOfDays;
+        cout<<"Select days:"<<endl<<"Choice 0: Sunday"<<endl<<"Choice 1: Monday"<<endl<<"Choice 2: Tuesday"<<endl<<"Choice 3: Wednesday"<<endl<<"Choice 4: Thursday"<<endl<<"Choice 5: Friday"<<endl<<"Choice 6: Saturday"<<endl;
+        for(int i=0; i<noOfDays; i++){
+            int day;
+            cout<<"Enter weekday number: ";
+            cin>>day;
+            h1.scheduledDays.push_back(day);
+        }
+    }
+    else{
+        cout<<"Invalid choice"<<endl;
+        return;
+    }
     h1.ID = nextID;
     nextID++;
     h1.isActive=true;
     habits.push_back(h1);
+    cout<<"Habit saved successfully"<<endl;
+}
+
+void displaySchedule(const vector<int>& scheduledDays){
+    string weekdays[]= {"Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"};
+    for(auto it=scheduledDays.begin(); it!=scheduledDays.end(); it++){
+        cout<<weekdays[*it];
+        if(it!=scheduledDays.end()-1){
+            cout<<", ";
+        }
+    }
+    cout<<endl;
 }
 
 void viewHabits(const vector<Habit>& habits){
@@ -40,6 +74,8 @@ void viewHabits(const vector<Habit>& habits){
                     cout<<"Habit's ID: "<<h.ID<<endl;
                     cout<<"Habit's name: "<<h.name<<endl;
                     cout<<"Habit's description: "<<h.description<<endl;
+                    cout<<"Habit's schedule: ";
+                    displaySchedule(h.scheduledDays);
                     cout<<"Habit is active"<<endl;
                     cout<<endl;
                     check=true;
@@ -55,6 +91,8 @@ void viewHabits(const vector<Habit>& habits){
                     cout<<"Habit's ID: "<<h.ID<<endl;
                     cout<<"Habit's name: "<<h.name<<endl;
                     cout<<"Habit's description: "<<h.description<<endl;
+                    cout<<"Habit's schedule: ";
+                    displaySchedule(h.scheduledDays);
                     cout<<"Habit is archived"<<endl;
                     cout<<endl;
                     check=true;
@@ -69,6 +107,8 @@ void viewHabits(const vector<Habit>& habits){
                 cout<<"Habit's ID: "<<h.ID<<endl;
                 cout<<"Habit's name: "<<h.name<<endl;
                 cout<<"Habit's description: "<<h.description<<endl;
+                cout<<"Habit's schedule: ";
+                displaySchedule(h.scheduledDays);
                 if(h.isActive){
                     cout<<"Habit is active"<<endl;
                 }
@@ -97,6 +137,29 @@ void editHabit(vector<Habit>& habits){
             getline(cin, h.name);
             cout<<"Enter the new description: ";
             getline(cin, h.description);
+            cout<<"Choose the new schedule: "<<endl<<"Choice 1: Daily"<<endl<<"Choice 2: Custom Weekdays"<<endl;
+            int choice;
+            cin>>choice;
+            if(choice==1){
+                h.scheduledDays={0,1,2,3,4,5,6};
+            }
+            else if(choice==2){
+                cout<<"Enter no. of days: ";
+                int noOfDays;
+                cin>>noOfDays;
+                cout<<"Select days:"<<endl<<"Choice 0: Sunday"<<endl<<"Choice 1: Monday"<<endl<<"Choice 2: Tuesday"<<endl<<"Choice 3: Wednesday"<<endl<<"Choice 4: Thursday"<<endl<<"Choice 5: Friday"<<endl<<"Choice 6: Saturday"<<endl;
+                h.scheduledDays.clear();
+                for(int i=0; i<noOfDays; i++){
+                    int day;
+                    cout<<"Enter weekday number: ";
+                    cin>>day;
+                    h.scheduledDays.push_back(day);
+                }
+            }
+            else{
+                cout<<"Invalid choice"<<endl;
+                return;
+            }
             check=true;
             cout<<"Habit updated successfully!"<<endl;
             break;
@@ -204,7 +267,7 @@ int main(){
     int choice;
 
     do{
-        cout<<"Choice 1: Add a new habit"<<endl<<"Choice 2: View habits"<<endl<<"Choice 3: Edit habit"<<endl<<"Choice 4: Archive a habit"<<endl<<"Choice 5: Restore a habit"<<endl<<"Choice 6: Permanently delete a habit"<<endl<<"Choice 7: Save & Exit"<<endl;
+        cout<<"Choice 1: Add a new habit"<<endl<<"Choice 2: View habits"<<endl<<"Choice 3: Edit habit"<<endl<<"Choice 4: Archive a habit"<<endl<<"Choice 5: Restore a habit"<<endl<<"Choice 6: Permanently delete a habit"<<endl<<"Choice 7: Exit"<<endl;
         cout<<"Enter your choice: ";
         cin>>choice;
 
