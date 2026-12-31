@@ -2,6 +2,8 @@
 #include <vector>
 #include <string>
 #include <limits>
+#include <fstream>
+#include <ctime>
 using namespace std;
 
 struct Habit{
@@ -11,6 +13,12 @@ struct Habit{
     bool isActive;
     string creationDate;
     vector<int> scheduledDays;
+};
+
+struct Record{
+    int habitID;
+    string date;
+    string status;
 };
 
 void addHabit(vector<Habit>& habits, int& nextID){
@@ -49,6 +57,10 @@ void addHabit(vector<Habit>& habits, int& nextID){
 }
 
 void displaySchedule(const vector<int>& scheduledDays){
+    if(scheduledDays.empty()){
+        cout<<"No days selected"<<endl;
+        return;
+    }
     string weekdays[]= {"Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"};
     for(auto it=scheduledDays.begin(); it!=scheduledDays.end(); it++){
         cout<<weekdays[*it];
@@ -255,6 +267,70 @@ void deleteHabit(vector<Habit>& habits){
     }
 }
 
+int getTodayWeekday(){
+    time_t now= time(nullptr);
+    tm* localTime = localtime(&now);
+    return localTime->tm_wday;
+}
+
+string getTodayDate(){
+    time_t now=time(nullptr);
+    tm* localTime=localtime(&now);
+    char date[11];
+    strftime(date, sizeof(date), "%Y-%m-%d", localTime);
+    return date;
+}
+
+void trackToday(const vector<Habit>& habits, vector<Record>& records){
+    cout<<"Today's date is: ";
+    cout<<getTodayDate();
+    cout<<endl;
+    string weekdays[] = {"Sunday", "Monday", "Tuesday", "Wednesday","Thursday", "Friday", "Saturday"};
+    cout<<"Today's Weekday is: "<<weekdays[getTodayWeekday()]<<endl;
+    cout<<endl;
+    cout<<"Today's scheduled habits are: "<<endl;
+    for(auto it=habits.begin(); it!=habits.end(); it++){
+        if((*it).isActive){
+            for(auto a=(*it).scheduledDays.begin(); a!=(*it).scheduledDays.end(); a++){
+                if(*a==getTodayWeekday()){
+                    cout<<"Habit ID: "<<(*it).ID<<endl;
+                    cout<<"Habit's name: "<<(*it).name<<endl;
+                    cout<<"Did you complete this habit today?"<<endl;
+                    int choice;
+                    cout<<"Choice 1: Completed"<<endl<<"Choice 2: Missed"<<endl<<"Choice 3: Skipped"<<endl;
+                    cin>>choice;
+                    Record r1;
+                    bool check=true;
+                    switch(choice){
+                        case 1:{
+                            r1.status = "Completed";
+                            break;
+                        }
+                        case 2:{
+                            r1.status = "Missed";
+                            break;
+                        }
+                        case 3:{
+                            r1.status = "Skipped";
+                            break;
+                        }
+                        default:{
+                            cout<<"Invalid choice"<<endl;
+                            check=false;
+                        }
+                    }
+                    if(check){
+                        r1.date = getTodayDate();
+                        r1.habitID = (*it).ID;
+                        records.push_back(r1);
+                    }
+                }
+            }
+             
+        }
+    }
+}
+
 void Welcome(){
     cout<<"=================CONSTELLA================"<<endl;
     cout<<"Welcome to Constella- The Habit Tracker where you can easily track your daily habits, create schedules, stay consistent and much more."<<endl;
@@ -263,11 +339,12 @@ void Welcome(){
 int main(){
     Welcome();
     vector<Habit> habits;
+    vector<Record> records;
     int nextID=1;
     int choice;
 
     do{
-        cout<<"Choice 1: Add a new habit"<<endl<<"Choice 2: View habits"<<endl<<"Choice 3: Edit habit"<<endl<<"Choice 4: Archive a habit"<<endl<<"Choice 5: Restore a habit"<<endl<<"Choice 6: Permanently delete a habit"<<endl<<"Choice 7: Exit"<<endl;
+        cout<<"Choice 1: Add a new habit"<<endl<<"Choice 2: View habits"<<endl<<"Choice 3: Edit habit"<<endl<<"Choice 4: Archive a habit"<<endl<<"Choice 5: Restore a habit"<<endl<<"Choice 6: Permanently delete a habit"<<endl<<"Choice 7: Track today's habits"<<endl<<"Choice 8: Exit"<<endl;
         cout<<"Enter your choice: ";
         cin>>choice;
 
@@ -298,6 +375,10 @@ int main(){
                 break;
             }
             case 7:{
+                trackToday(habits, records);
+                break;
+            }
+            case 8:{
                 cout<<"Exiting"<<endl;
                 break;
             }
@@ -307,5 +388,5 @@ int main(){
         }
     }
 
-    while(choice!=7);
+    while(choice!=8);
 }
