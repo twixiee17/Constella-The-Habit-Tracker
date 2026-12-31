@@ -158,6 +158,40 @@ void restoreHabit(vector<Habit>& habits){
     }
 }
 
+void deleteHabit(vector<Habit>& habits){
+    cout<<"Enter the ID of the habit you want to permanently delete: ";
+    int deleteID;
+    bool check=false;
+    cin>>deleteID;
+    for(auto it=habits.begin(); it!=habits.end(); it++){
+        if((*it).ID == deleteID){
+            if((*it).isActive){
+                cout<<"Habit is currently active. Confirm deletion(y/n): ";
+            }
+            else{
+                cout<<"Habit is currently archived. Confirm deletion(y/n): ";
+            }
+            char choice;
+            cin>>choice;
+            if(choice=='y' || choice=='Y'){
+                habits.erase(it);
+                cout<<"Habit successfully deleted"<<endl;
+            }
+            else if(choice == 'n'|| choice=='N'){
+                cout<<"Deletion cancelled"<<endl;
+            }
+            else{
+                cout<<"Invalid choice"<<endl;
+            }
+            check=true;
+            break;
+        }
+    }
+    if(!check){
+        cout<<"Habit ID does not exist"<<endl;
+    }
+}
+
 void Welcome(){
     cout<<"=================CONSTELLA================"<<endl;
     cout<<"Welcome to Constella- The Habit Tracker where you can easily track your daily habits, create schedules, stay consistent and much more."<<endl;
@@ -170,7 +204,7 @@ int main(){
     int choice;
 
     do{
-        cout<<"Choice 1: Add a new habit"<<endl<<"Choice 2: View habits"<<endl<<"Choice 3: Edit habit"<<endl<<"Choice 4: Archive a habit"<<endl<<"Choice 5: Restore a habit"<<endl<<"Choice 6: Save & Exit"<<endl;
+        cout<<"Choice 1: Add a new habit"<<endl<<"Choice 2: View habits"<<endl<<"Choice 3: Edit habit"<<endl<<"Choice 4: Archive a habit"<<endl<<"Choice 5: Restore a habit"<<endl<<"Choice 6: Permanently delete a habit"<<endl<<"Choice 7: Save & Exit"<<endl;
         cout<<"Enter your choice: ";
         cin>>choice;
 
@@ -197,6 +231,10 @@ int main(){
                 break;
             }
             case 6:{
+                deleteHabit(habits);
+                break;
+            }
+            case 7:{
                 cout<<"Exiting"<<endl;
                 break;
             }
@@ -206,5 +244,5 @@ int main(){
         }
     }
 
-    while(choice!=6);
+    while(choice!=7);
 }
