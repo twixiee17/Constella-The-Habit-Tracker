@@ -30,20 +30,60 @@ void viewHabits(const vector<Habit>& habits){
         cout<<"No habits recorded"<<endl;
     }
     else{
-        for(const Habit& h: habits){
-            cout<<"Habit's ID: "<<h.ID<<endl;
-            cout<<"Habit's name: "<<h.name<<endl;
-            cout<<"Habit's description: "<<h.description<<endl;
-            if(h.isActive){
-                cout<<"Habit is active"<<endl;
+        int choice;
+        cout<<"Select your choice: "<<endl<<"Choice 1: View active habits"<<endl<<"Choice 2: View archived habits"<<endl<<"Choice 3: View all habits"<<endl;
+        cin>>choice;
+        bool check=false;
+        if(choice ==1){
+            for(const Habit& h: habits){
+                if(h.isActive){
+                    cout<<"Habit's ID: "<<h.ID<<endl;
+                    cout<<"Habit's name: "<<h.name<<endl;
+                    cout<<"Habit's description: "<<h.description<<endl;
+                    cout<<"Habit is active"<<endl;
+                    cout<<endl;
+                    check=true;
+                }
             }
-            else{
-                cout<<"Habit is archived"<<endl;
+            if(!check){
+                cout<<"No active habits"<<endl;
             }
-            cout<<endl;
+        }
+        else if(choice == 2){
+            for(const Habit& h: habits){
+                if(!h.isActive){
+                    cout<<"Habit's ID: "<<h.ID<<endl;
+                    cout<<"Habit's name: "<<h.name<<endl;
+                    cout<<"Habit's description: "<<h.description<<endl;
+                    cout<<"Habit is archived"<<endl;
+                    cout<<endl;
+                    check=true;
+                }
+            }
+            if(!check){
+                cout<<"No archived habits"<<endl;
+            }
+        }
+        else if(choice == 3){
+            for(const Habit& h: habits){
+                cout<<"Habit's ID: "<<h.ID<<endl;
+                cout<<"Habit's name: "<<h.name<<endl;
+                cout<<"Habit's description: "<<h.description<<endl;
+                if(h.isActive){
+                    cout<<"Habit is active"<<endl;
+                }
+                else{
+                    cout<<"Habit is archived"<<endl;
+                }
+                cout<<endl;
+            }
+        }
+        else{
+            cout<<"Invalid choice"<<endl;
         }
     }
 }
+
 
 void editHabit(vector<Habit>& habits){
     cout<<"Enter the ID of the habit you want to edit: ";
@@ -72,6 +112,52 @@ void editHabit(vector<Habit>& habits){
     }
 }
 
+void archiveHabit(vector<Habit>& habits){
+    cout<<"Enter the ID of the habit you want to archive: ";
+    int archiveID;
+    cin>>archiveID;
+    bool check=false;
+    for(Habit& h:habits){
+        if(h.ID==archiveID && h.isActive==true){
+            h.isActive=false;
+            check=true;
+            cout<<"Habit successfully archived"<<endl;
+            break;
+        }
+        if(h.ID==archiveID && h.isActive==false){
+            cout<<"Habit already archived"<<endl;
+            check=true;
+            break;
+        }
+    }
+    if(check==false){
+        cout<<"Habit ID does not exist"<<endl;
+    }
+}
+
+void restoreHabit(vector<Habit>& habits){
+    cout<<"Enter the ID of the habit you want to restore: ";
+    int restoreID;
+    bool check=false;
+    cin>>restoreID;
+    for(Habit& h: habits){
+        if(h.ID == restoreID && !h.isActive){
+            h.isActive=true;
+            check = true;
+            cout<<"Habit restored successfully!"<<endl;
+            break;
+        }
+        else if(h.ID == restoreID && h.isActive){
+            cout<<"Habit is already active"<<endl;
+            check=true;
+            break;
+        }
+    }
+    if(!check){
+        cout<<"Habit ID does not exist"<<endl;
+    }
+}
+
 void Welcome(){
     cout<<"=================CONSTELLA================"<<endl;
     cout<<"Welcome to Constella- The Habit Tracker where you can easily track your daily habits, create schedules, stay consistent and much more."<<endl;
@@ -84,7 +170,7 @@ int main(){
     int choice;
 
     do{
-        cout<<"Choice 1: Add a new habit"<<endl<<"Choice 2: View habits"<<endl<<"Choice 3: Edit habit"<<endl<<"Choice 4: Exit"<<endl;
+        cout<<"Choice 1: Add a new habit"<<endl<<"Choice 2: View habits"<<endl<<"Choice 3: Edit habit"<<endl<<"Choice 4: Archive a habit"<<endl<<"Choice 5: Restore a habit"<<endl<<"Choice 6: Save & Exit"<<endl;
         cout<<"Enter your choice: ";
         cin>>choice;
 
@@ -103,6 +189,14 @@ int main(){
                 break;
             }
             case 4:{
+                archiveHabit(habits);
+                break;
+            }
+            case 5:{
+                restoreHabit(habits);
+                break;
+            }
+            case 6:{
                 cout<<"Exiting"<<endl;
                 break;
             }
@@ -112,5 +206,5 @@ int main(){
         }
     }
 
-    while(choice!=4);
+    while(choice!=6);
 }
